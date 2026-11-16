@@ -14,6 +14,8 @@ class Crame::Game
     LibSdl3.init LibSdl3::InitFlags::Video
     at_exit { LibSdl3.quit }
     @window = Window.new title, size.x.to_i, size.y.to_i
+    LibGL.enable LibGL::EnableCap::Blend
+    LibGL.blend_func LibGL::BlendingFactor::SrcAlpha, LibGL::BlendingFactor::OneMinusSrcAlpha
   end
 
   def run
