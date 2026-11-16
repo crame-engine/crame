@@ -1,13 +1,15 @@
 require "./rect2"
 require "./vector2"
+require "./color"
 require "opengl"
 
 module Crame::Graphics
   extend self
 
-  def circle(center : Vector2, radius : Number, fill : Bool = true)
+  def circle(center : Vector2, radius : Number, fill : Bool = true, color : Color = Color.new(1.0, 1.0, 1.0, 1.0))
     mode = fill ? LibGL::PrimitiveType::TriangleFan : LibGL::PrimitiveType::LineLoop
     LibGL.begin mode
+    LibGL.color_4d color.r, color.g, color.b, color.a
     0.upto 500 do |i|
       angle = 2 * Math::PI * i / 500
       LibGL.vertex_2d center.x + Math.cos(angle) * radius, center.y + Math.sin(angle) * radius
@@ -17,9 +19,10 @@ module Crame::Graphics
     LibGL.flush
   end
 
-  def rectangle(rect : Rect2, fill : Bool = true)
+  def rectangle(rect : Rect2, fill : Bool = true, color : Color = Color.new(1.0, 1.0, 1.0, 1.0))
     mode = fill ? LibGL::PrimitiveType::Quads : LibGL::PrimitiveType::LineLoop
     LibGL.begin mode
+    LibGL.color_4d color.r, color.g, color.b, color.a
     LibGL.vertex_2d rect.position.x, rect.position.y
     LibGL.vertex_2d rect.position.x + rect.size.x, rect.position.y
     LibGL.vertex_2d rect.position.x + rect.size.x, rect.position.y + rect.size.y
@@ -28,8 +31,9 @@ module Crame::Graphics
     LibGL.flush
   end
 
-  def line(start_point : Vector2, end_point : Vector2)
+  def line(start_point : Vector2, end_point : Vector2, color : Color = Color.new(1.0, 1.0, 1.0, 1.0))
     LibGL.begin LibGL::PrimitiveType::Lines
+    LibGL.color_4d color.r, color.g, color.b, color.a
     LibGL.vertex_2d start_point.x, start_point.y
     LibGL.vertex_2d end_point.x, end_point.y
     LibGL.end

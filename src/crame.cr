@@ -1,3 +1,4 @@
+require "./crame/color"
 require "./crame/game"
 require "./crame/graphics"
 require "./crame/keyboard"
