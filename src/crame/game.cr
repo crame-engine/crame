@@ -14,14 +14,14 @@ class Crame::Game
     LibSdl3.init LibSdl3::InitFlags::Video
     at_exit { LibSdl3.quit }
     @window = Window.new title, size.x.to_i, size.y.to_i
-    LibGL.enable LibGL::EnableCap::Blend
-    LibGL.blend_func LibGL::BlendingFactor::SrcAlpha, LibGL::BlendingFactor::OneMinusSrcAlpha
   end
 
   def run
     last_frame_time = LibSdl3.get_ticks
     accumulator = 0.0
     fixed_dt = 1 / 60
+    LibGL.enable LibGL::EnableCap::Blend
+    LibGL.blend_func LibGL::BlendingFactor::SrcAlpha, LibGL::BlendingFactor::OneMinusSrcAlpha
     loop do
       if LibSdl3.poll_event out event
         break if event.type == LibSdl3::EventType::Quit
@@ -53,6 +53,8 @@ class Crame::Game
       self.draw if responds_to? :draw
       @window.swap
     end
+
+    LibGL.disable LibGL::EnableCap::Blend
   end
 
   private def check_event(event)
