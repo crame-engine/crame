@@ -1,0 +1,7 @@
+require "./crame/game"
+require "./crame/graphics"
+require "./crame/keyboard"
+require "./crame/mouse"
+require "./crame/rect2"
+require "./crame/vector2"
+require "./crame/window"

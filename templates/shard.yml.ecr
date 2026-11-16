@@ -1,0 +1,12 @@
+name: <%= name.underscore %>
+version: 0.1.0
+
+targets:
+  <%= name.underscore %>:
+    main: src/main.cr
+
+dependencies:
+  crame:
+    codeberg: crame-engine/crame
+
+crystal: '>= <%= Crystal::VERSION %>'

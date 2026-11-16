@@ -1,0 +1,94 @@
+require "./vector2"
+require "sdl3"
+
+class Crame::Window
+  @window : LibSdl3::Window*
+  @context : LibSdl3::GLContext
+
+  def initialize(title : String, width : Int32, height : Int32)
+    LibSdl3.gl_set_attribute LibSdl3::GLAttr::ContextMajorVersion, 2
+    LibSdl3.gl_set_attribute LibSdl3::GLAttr::ContextMinorVersion, 1
+    LibSdl3.gl_set_attribute LibSdl3::GLAttr::ContextProfileMask, LibSdl3::GLProfile::Core
+    @window = LibSdl3.create_window title, width, height, LibSdl3::WindowFlags::Opengl
+    @context = LibSdl3.gl_create_context @window
+    displays = LibSdl3.get_displays Pointer(LibC::Int).null
+    fullscreen_displays = LibSdl3.get_fullscreen_display_modes displays[0], Pointer(LibC::Int).null
+    LibSdl3.set_window_fullscreen_mode @window, fullscreen_displays[0]
+    LibSdl3.free fullscreen_displays
+    LibSdl3.free displays
+  end
+
+  def finalize
+    LibSdl3.gl_destroy_context @context
+    LibSdl3.destroy_window @window
+  end
+
+  def title : String
+    String.new LibSdl3.get_window_title(@window)
+  end
+
+  def title=(title : String)
+    LibSdl3.set_window_title @window, title
+  end
+
+  def resizable : Bool
+    LibSdl3.get_window_flags(@window) & LibSdl3::WindowFlags::Resizable == LibSdl3::WindowFlags::Resizable
+  end
+
+  def resizable=(resizable : Bool)
+    LibSdl3.set_window_resizable @window, resizable ? 1 : 0
+  end
+
+  def always_on_top : Bool
+    LibSdl3.get_window_flags(@window) & LibSdl3::WindowFlags::AlwaysOnTop == LibSdl3::WindowFlags::AlwaysOnTop
+  end
+
+  def always_on_top=(always_on_top : Bool)
+    LibSdl3.set_window_always_on_top @window, always_on_top ? 1 : 0
+  end
+
+  def borderless : Bool
+    LibSdl3.get_window_flags(@window) & LibSdl3::WindowFlags::Borderless == LibSdl3::WindowFlags::Borderless
+  end
+
+  def borderless=(borderless : Bool)
+    LibSdl3.set_window_bordered @window, borderless ? 0 : 1
+  end
+
+  def fullscreen : Bool
+    LibSdl3.get_window_flags(@window) & LibSdl3::WindowFlags::Fullscreen == LibSdl3::WindowFlags::Fullscreen
+  end
+
+  def fullscreen=(fullscreen : Bool)
+    LibSdl3.set_window_fullscreen @window, fullscreen ? 1 : 0
+    LibSdl3.sync_window @window
+  end
+
+  def size : Vector2
+    LibSdl3.get_window_size @window, out w, out h
+    Vector2.new w, h
+  end
+
+  def size=(size : Vector2)
+    raise ArgumentError.new("size value must be positive") if size.x <= 0 || size.y <= 0
+
+    LibSdl3.set_window_size @window, size.x.to_i, size.y.to_i
+  end
+
+  def position : Vector2
+    LibSdl3.get_window_position @window, out x, out y
+    Vector2.new x, y
+  end
+
+  def position=(position : Vector2)
+    LibSdl3.set_window_position @window, position.x.to_i, position.y.to_i
+  end
+
+  def to_unsafe
+    @window
+  end
+
+  protected def swap
+    LibSdl3.gl_swap_window @window
+  end
+end

@@ -1,0 +1,26 @@
+require "crame"
+
+class <%= name.camelcase %>::Game1 < Crame::Game
+  def initialize
+    super "Crame", Crame::Vector2.new(800, 600)
+
+    # TODO: Your code here
+  end
+
+  def update(dt : Time::Span)
+    # TODO: Your code here
+  end
+
+  def physics_update(dt : Time::Span)
+    # TODO: Your code here
+  end
+
+  def draw
+    # TODO: Your code here
+  end
+end
+
+# Do not remove these lines below. One is to start the game,
+# the other is to free resources allocated from the C libraries.
+<%= name.camelcase %>::Game1.new.run
+GC.collect

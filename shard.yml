@@ -1,0 +1,24 @@
+name: crame
+version: 0.1.0
+
+authors:
+  - FlutterTal <talunion72@gmail.com>
+
+dependencies:
+  sdl3:
+    github: sleepinginsomniac/sdl3.cr
+  opengl:
+    gitlab: arctic-fox/opengl.cr
+    branch: gl-2.1
+
+development_dependencies:
+  ameba:
+    github: crystal-ameba/ameba
+
+targets:
+  crame:
+    main: src/crame/cli.cr
+
+crystal: '>= 1.22.0'
+
+license: MIT
