@@ -4,6 +4,10 @@ require "option_parser"
 require "./version"
 
 module Crame::CLI
+  class_property title : String = "Crame"
+  class_property width : Int32 = 800
+  class_property height : Int32 = 600
+
   def self.run(args : Array(String) = ARGV)
     parse args
   end
@@ -13,6 +17,15 @@ module Crame::CLI
       parse.banner = "Usage: crame [command]"
       parse.on "new", "Create a new project" do
         parse.banner = "Usage: crame new <game>"
+        parse.on "-t NAME", "--title=NAME", "Define a default window title for the game" do |title|
+          @@title = title
+        end
+        parse.on "-x NUMBER", "--width=NUMBER", "Define the default width for the game" do |width|
+          @@width = width.to_i
+        end
+        parse.on "-y NUMBER", "--height=NUMBER", "Define the default height for the game" do |height|
+          @@height = height.to_i
+        end
         parse.unknown_args do |arg, _|
           raise Exception.new "Argument <game> is missing" if arg.empty?
 

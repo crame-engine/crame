@@ -2,7 +2,7 @@ require "crame"
 
 class <%= name.camelcase %>::Game1 < Crame::Game
   def initialize
-    super "Crame", Crame::Vector2.new(800, 600)
+    super "<%= CLI.title %>", Crame::Vector2.new(<%= CLI.width %>, <%= CLI.height %>)
 
     # TODO: Your code here
   end
