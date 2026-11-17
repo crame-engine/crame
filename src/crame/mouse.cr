@@ -25,4 +25,9 @@ module Crame::Mouse
   def released?(button : MouseButton) : Bool
     current_mouse_state & button.value == 0 && previous_mouse_state & button.value != 0
   end
+
+  def position : Vector2
+    LibSdl3.get_mouse_state out x, out y
+    Vector2.new x, y
+  end
 end
