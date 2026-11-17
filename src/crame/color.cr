@@ -34,6 +34,31 @@ struct Crame::Color
     @a = value.clamp 0.0, 1.0
   end
 
+  def inverted : Color
+    Color.new 1.0 - @r, 1.0 - @g, 1.0 - @b, @a
+  end
+
+  def lightened(amount : Float64) : Color
+    Color.new @r + (1.0 - @r) * amount, @g + (1.0 - @g) * amount, @b + (1.0 - @b) * amount, @a
+  end
+
+  def darkened(amount : Float64) : Color
+    Color.new @r * (1.0 - amount), @g * (1.0 - amount), @b * (1.0 - amount), @a
+  end
+
+  def blend(other : Color) : Color
+    sa = 1.0 - other.a
+    a = @a * sa + other.a
+    return Color.new 0, 0, 0, 0 if a == 0
+
+    Color.new(
+      (@r * @a * sa + other.r * other.a) / a,
+      (@g * @a * sa + other.g * other.a) / a,
+      (@b * @a * sa + other.b * other.a) / a,
+      @a
+    )
+  end
+
   def to_s(io : IO)
     io << "[" << (@r * 255).to_i << ";" << (@g * 255).to_i << ";" << (@b * 255).to_i << ";" << (@a * 255).to_i << "]"
   end
