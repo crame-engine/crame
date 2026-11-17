@@ -1,7 +1,7 @@
 require "sdl3"
 
 class Crame::Font
-  def initialize(path : String, size : Float64 = 30)
+  def initialize(path : String, size : Float64 = 12)
     @font = LibSdl3TTF.open_font path, size
   end
 
@@ -9,7 +9,7 @@ class Crame::Font
     LibSdl3TTF.close_font @font
   end
 
-  def to_unsafe
+  def to_unsafe : LibSdl3TTF::Font*
     @font
   end
 end
