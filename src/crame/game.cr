@@ -3,6 +3,7 @@ require "./window"
 require "./keyboard"
 require "./mouse"
 require "sdl3"
+require "sdl3/ttf"
 require "opengl"
 
 class Crame::Game
@@ -13,6 +14,8 @@ class Crame::Game
 
     LibSdl3.init LibSdl3::InitFlags::Video
     at_exit { LibSdl3.quit }
+    LibSdl3TTF.init
+    at_exit { LibSdl3TTF.quit }
     @window = Window.new title, size.x.to_i, size.y.to_i
   end
 
