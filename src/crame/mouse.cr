@@ -1,4 +1,3 @@
-require "bit_array"
 require "sdl3"
 
 enum Crame::MouseButton
