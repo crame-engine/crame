@@ -23,6 +23,7 @@ class Crame::Game
     last_frame_time = LibSdl3.get_ticks
     accumulator = 0.0
     fixed_dt = 1 / 60
+    LibGL.enable LibGL::EnableCap::Texture2D
     LibGL.enable LibGL::EnableCap::Blend
     LibGL.blend_func LibGL::BlendingFactor::SrcAlpha, LibGL::BlendingFactor::OneMinusSrcAlpha
     loop do
@@ -58,6 +59,7 @@ class Crame::Game
     end
 
     LibGL.disable LibGL::EnableCap::Blend
+    LibGL.disable LibGL::EnableCap::Texture2D
   end
 
   private def check_event(event)
