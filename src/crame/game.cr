@@ -35,7 +35,7 @@ class Crame::Game
 
       current_time = LibSdl3.get_ticks
       dt = current_time - last_frame_time
-      self.update(dt.seconds) if responds_to? :update
+      self.update(dt.milliseconds) if responds_to? :update
       accumulator += dt
       while accumulator >= fixed_dt
         self.physics_update(fixed_dt.seconds) if responds_to? :physics_update
