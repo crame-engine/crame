@@ -65,9 +65,9 @@ class Crame::Game
   private def check_event(event)
     case event.type
     when LibSdl3::EventType::KeyDown
-      Keyboard.current_key_state[event.keyboard.key.to_i] = true
+      Keyboard.current_key_state[Keyboard.key_values.index! event.keyboard.key.to_u32] = true
     when LibSdl3::EventType::KeyUp
-      Keyboard.current_key_state[event.keyboard.key.to_i] = false
+      Keyboard.current_key_state[Keyboard.key_values.index! event.keyboard.key.to_u32] = false
     when LibSdl3::EventType::MouseButtonDown
       Mouse.current_mouse_state |= (1 << (event.mouse_button.button - 1))
     when LibSdl3::EventType::MouseButtonUp

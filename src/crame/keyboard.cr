@@ -132,18 +132,19 @@ end
 module Crame::Keyboard
   extend self
 
-  protected class_property current_key_state = BitArray.new Key::RightSuper.to_i + 1
-  protected class_property previous_key_state = BitArray.new Key::RightSuper.to_i + 1
+  protected class_getter key_values : Array(UInt32) = Key.values.map(&.value.to_u32)
+  protected class_property current_key_state = BitArray.new Key.names.size + 1
+  protected class_property previous_key_state = BitArray.new Key.names.size + 1
 
   def down?(key : Key) : Bool
-    current_key_state[key.value]
+    current_key_state[key_values.index! key.value]
   end
 
   def pressed?(key : Key) : Bool
-    current_key_state[key.value] && !previous_key_state[key.value]
+    current_key_state[key_values.index! key.value] && !previous_key_state[key_values.index! key.value]
   end
 
   def released?(key : Key) : Bool
-    !current_key_state[key.value] && previous_key_state[key.value]
+    !current_key_state[key_values.index! key.value] && previous_key_state[key_values.index! key.value]
   end
 end
