@@ -32,7 +32,6 @@ class Crame::Text
     LibGL.tex_parameter_i LibGL::TextureTarget::Texture2D, LibGL::TextureParameterName::TextureMagFilter, LibGL::TextureMagFilter::Linear
     LibGL.tex_parameter_i LibGL::TextureTarget::Texture2D, LibGL::TextureParameterName::TextureMinFilter, LibGL::TextureMinFilter::Linear
     LibGL.tex_image_2d LibGL::TextureTarget::Texture2D, 0, LibGL::InternalFormat::RGBA, @size.x, @size.y, 0, LibGL::PixelFormat::RGBA, LibGL::PixelType::UnsignedByte, image.value.pixels
-    LibGL.bind_texture LibGL::TextureTarget::Texture2D, 0
     LibSdl3.destroy_surface image
     LibSdl3.destroy_surface text_surface
   end

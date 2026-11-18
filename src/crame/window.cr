@@ -91,4 +91,9 @@ class Crame::Window
   protected def swap
     LibSdl3.gl_swap_window @window
   end
+
+  protected def framebuffer_size : Vector2
+    LibSdl3.get_window_size_in_pixels @window, out w, out h
+    Vector2.new w, h
+  end
 end

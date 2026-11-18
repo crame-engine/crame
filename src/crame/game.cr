@@ -46,9 +46,8 @@ class Crame::Game
       Keyboard.previous_key_state = Keyboard.current_key_state.dup
       Mouse.previous_mouse_state = Mouse.current_mouse_state
       LibGL.clear_color 0.0, 0.0, 0.0, 0.0
-      LibGL.clear LibGL::ClearBufferMask::ColorBuffer | LibGL::ClearBufferMask::DepthBuffer
-      LibSdl3.get_window_size_in_pixels @window, out w, out h
-      LibGL.viewport 0, 0, w, h
+      LibGL.clear LibGL::ClearBufferMask[ColorBuffer, DepthBuffer]
+      LibGL.viewport 0, 0, @window.framebuffer_size.x, @window.framebuffer_size.y
       LibGL.matrix_mode LibGL::MatrixMode::Projection
       LibGL.load_identity
       LibGL.ortho 0, @window.size.x, @window.size.y, 0, -1, 1
