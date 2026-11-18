@@ -53,6 +53,7 @@ class Crame::Game
       LibGL.ortho 0, @window.size.x, @window.size.y, 0, -1, 1
       LibGL.matrix_mode LibGL::MatrixMode::Modelview
       LibGL.load_identity
+      LibGL.tex_env_f LibGL::TextureEnvTarget::TextureEnv, LibGL::TextureEnvParameter::TextureEnvMode, LibGL::TextureEnvMode::Modulate
       self.draw if responds_to? :draw
       @window.swap
     end
