@@ -21,5 +21,6 @@ class Crame::Texture
     LibGL.tex_image_2d LibGL::TextureTarget::Texture2D, 0, LibGL::InternalFormat::RGBA, @size.x, @size.y, 0, pixel_format, LibGL::PixelType::UnsignedByte, surface.value.pixels
     LibSdl3.destroy_surface surface
     LibSdl3.destroy_surface image
+    LibGL.bind_texture LibGL::TextureTarget::Texture2D, 0
   end
 end

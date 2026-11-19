@@ -7,11 +7,11 @@ module Crame::Drawable
   getter size : Vector2
 
   def finalize
-    LibGL.bind_texture LibGL::TextureTarget::Texture2D, 0
     LibGL.delete_textures 1, pointerof(@handle)
   end
 
   def draw(position : Vector2, angle : Float = 0.0, origin : Vector2 = Vector2.new(0, 0), scale : Vector2 = Vector2.new(1, 1), color : Color = Color.new(1, 1, 1, 1))
+    LibGL.bind_texture LibGL::TextureTarget::Texture2D, @handle
     LibGL.push_matrix
     LibGL.translate_d position.x, position.y, 0.0
     LibGL.rotate_d angle * (180 / Math::PI), 0.0, 0.0, 1.0
@@ -30,5 +30,6 @@ module Crame::Drawable
     LibGL.end
     LibGL.flush
     LibGL.pop_matrix
+    LibGL.bind_texture LibGL::TextureTarget::Texture2D, 0
   end
 end
