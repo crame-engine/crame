@@ -26,4 +26,31 @@ class Crame::Text
     LibSdl3TTF.destroy_surface_text_engine @engine
     super
   end
+
+  def text=(text : String)
+    LibSdl3TTF.set_text_string @text, text, 0
+    reset_text
+  end
+
+  def font=(font : Font)
+    LibSdl3TTF.set_text_font @text, font.to_unsafe
+    reset_text
+  end
+
+  def <<(text : String)
+    LibSdl3TTF.append_text_string @text, text, 0
+    reset_text
+  end
+
+  private def reset_text
+    LibSdl3TTF.get_text_size @text, out w, out h
+    text_surface = LibSdl3.create_surface w, h, LibSdl3::PixelFormat::Rgba32
+    LibSdl3TTF.draw_surface_text @text, 0, 0, text_surface
+    @size = Vector2.new w, h
+    LibGL.bind_texture LibGL::TextureTarget::Texture2D, @handle
+    LibGL.tex_parameter_i LibGL::TextureTarget::Texture2D, LibGL::TextureParameterName::TextureMagFilter, LibGL::TextureMagFilter::Linear
+    LibGL.tex_parameter_i LibGL::TextureTarget::Texture2D, LibGL::TextureParameterName::TextureMinFilter, LibGL::TextureMinFilter::Linear
+    LibGL.tex_image_2d LibGL::TextureTarget::Texture2D, 0, LibGL::InternalFormat::RGBA, @size.x, @size.y, 0, LibGL::PixelFormat::RGBA, LibGL::PixelType::UnsignedByte, text_surface.value.pixels
+    LibSdl3.destroy_surface text_surface
+  end
 end
