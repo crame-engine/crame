@@ -32,8 +32,11 @@ class MyGame::Game1 < Crame::Game
   end
 end
 
-MyGame::Game1.new.run
-GC.collect
+begin
+  MyGame::Game1.new.run
+ensure
+  GC.collect
+end
 ```
 
 None of the callbacks are required here, you can even decide to remove them if you want. The only things you shouldn't remove are the `initialize` content and the top-level code. (they are required to make your game work properly).
