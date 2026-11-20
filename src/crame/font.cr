@@ -1,8 +1,8 @@
 require "sdl3"
 
 class Crame::Font
-  def initialize(path : String, size : Float64 = 12)
-    @font = LibSdl3TTF.open_font path, size
+  def initialize(path : String | Path, size : Float64 = 12)
+    @font = LibSdl3TTF.open_font "#{path}", size
     raise File::NotFoundError.new("Font not found", file: path) if @font == Pointer(LibSdl3TTF::Font).null
   end
 

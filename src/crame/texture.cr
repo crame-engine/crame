@@ -6,8 +6,8 @@ require "opengl"
 class Crame::Texture
   include Drawable
 
-  def initialize(path : String)
-    image = LibSdl3Image.load path
+  def initialize(path : String | Path)
+    image = LibSdl3Image.load "#{path}"
     raise File::NotFoundError.new("Image not found", file: path) if image == Pointer(LibSdl3::Surface).null
 
     surface = LibSdl3.convert_surface image, LibSdl3::PixelFormat::Rgba32
