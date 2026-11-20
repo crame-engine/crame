@@ -6,10 +6,10 @@ require "opengl"
 class Crame::Text
   include Drawable
 
-  def initialize(string : String, font : Font)
+  def initialize(string : String, @font : Font)
     LibGL.gen_textures 1, out @handle
     @engine = LibSdl3TTF.create_surface_text_engine
-    @text = LibSdl3TTF.create_text @engine, font.to_unsafe, string, 0
+    @text = LibSdl3TTF.create_text @engine, @font.to_unsafe, string, 0
     LibSdl3TTF.get_text_size @text, out w, out h
     text_surface = LibSdl3.create_surface w, h, LibSdl3::PixelFormat::Rgba32
     LibSdl3TTF.draw_surface_text @text, 0, 0, text_surface

@@ -49,7 +49,7 @@ TODO: Write development instructions here
 
 ## Known issues
 
-- Frequently updated texts (like debug text for example) can render with a size value of 0 once updated, thus not rendering on the window.
+None at the moment :)
 
 ## Contributing
 
