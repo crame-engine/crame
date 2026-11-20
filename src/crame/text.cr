@@ -33,8 +33,8 @@ class Crame::Text
     reset_text
   end
 
-  def font=(font : Font)
-    LibSdl3TTF.set_text_font @text, font.to_unsafe
+  def font=(@font : Font)
+    LibSdl3TTF.set_text_font @text, @font.to_unsafe
     reset_text
   end
 
