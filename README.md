@@ -47,6 +47,10 @@ Once you've programmed what you want, you can execute `crystal src/main.cr`, and
 
 TODO: Write development instructions here
 
+## Known issues
+
+- Frequently updated texts (like debug text for example) can render with a size value of 0 once updated, thus not rendering on the window.
+
 ## Contributing
 
 1. Fork it (<https://codeberg.org/crame-engine/crame/fork>)
