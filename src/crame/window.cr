@@ -11,11 +11,8 @@ class Crame::Window
     LibSdl3.gl_set_attribute LibSdl3::GLAttr::ContextProfileMask, LibSdl3::GLProfile::Core
     @window = LibSdl3.create_window title, width, height, LibSdl3::WindowFlags::Opengl
     @context = LibSdl3.gl_create_context @window
-    displays = LibSdl3.get_displays Pointer(LibC::Int).null
-    fullscreen_displays = LibSdl3.get_fullscreen_display_modes displays[0], Pointer(LibC::Int).null
-    LibSdl3.set_window_fullscreen_mode @window, fullscreen_displays[0]
-    LibSdl3.free fullscreen_displays
-    LibSdl3.free displays
+    LibSdl3.get_closest_fullscreen_display_mode LibSdl3.get_primary_display, width, height, 0, 1, out closest
+    LibSdl3.set_window_fullscreen_mode @window, pointerof(closest)
   end
 
   def finalize
