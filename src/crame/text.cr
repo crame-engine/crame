@@ -28,6 +28,18 @@ class Crame::Text
     super
   end
 
+  def insert(offset : Int, string : String)
+    LibSdl3TTF.insert_text_string @text, offset, string, 0
+    reset_text
+  end
+
+  def delete(offset : Int, length : Int) : String
+    str = String.new(@text.value.text)[offset, length]
+    LibSdl3TTF.delete_text_string @text, offset, length
+    reset_text
+    str
+  end
+
   def text=(text : String)
     LibSdl3TTF.set_text_string @text, text, 0
     reset_text
