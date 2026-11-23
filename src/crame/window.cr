@@ -81,6 +81,12 @@ class Crame::Window
     LibSdl3.set_window_position @window, position.x.to_i, position.y.to_i
   end
 
+  def icon=(path : String | Path)
+    icon = LibSdl3Image.load "#{path}"
+    LibSdl3.set_window_icon @window, icon
+    LibSdl3.destroy_surface icon
+  end
+
   def to_unsafe
     @window
   end
