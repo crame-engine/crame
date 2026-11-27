@@ -36,10 +36,10 @@ class Crame::Game
 
       current_time = LibSdl3.get_ticks
       dt = current_time - last_frame_time
-      self.update(dt.milliseconds) if responds_to? :update
+      update dt.milliseconds if responds_to? :update
       accumulator += dt
       while accumulator >= fixed_dt
-        self.physics_update(fixed_dt.seconds) if responds_to? :physics_update
+        physics_update fixed_dt.seconds if responds_to? :physics_update
         accumulator -= fixed_dt
       end
 
@@ -55,7 +55,7 @@ class Crame::Game
       LibGL.matrix_mode LibGL::MatrixMode::Modelview
       LibGL.load_identity
       LibGL.tex_env_f LibGL::TextureEnvTarget::TextureEnv, LibGL::TextureEnvParameter::TextureEnvMode, LibGL::TextureEnvMode::Modulate
-      self.draw if responds_to? :draw
+      draw if responds_to? :draw
       @window.swap
     end
 
