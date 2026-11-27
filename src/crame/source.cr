@@ -31,19 +31,19 @@ abstract class Crame::Source
     LibMiniaudio.sound_is_playing(@source) == 1
   end
 
-  def volume : Float
+  def volume : Float64
     LibMiniaudio.sound_get_volume @source
   end
 
-  def volume=(volume : Float)
+  def volume=(volume : Float64)
     LibMiniaudio.sound_set_volume @source, volume
   end
 
-  def pitch : Float
+  def pitch : Float64
     LibMiniaudio.sound_get_pitch @source
   end
 
-  def pitch=(pitch : Float)
+  def pitch=(pitch : Float64)
     LibMiniaudio.sound_set_pitch @source, pitch
   end
 end
