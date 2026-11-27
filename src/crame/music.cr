@@ -12,4 +12,12 @@ class Crame::Music < Crame::Source
   def duration : Time::Span
     LibMiniaudio.sound_get_duration_seconds(@source).seconds
   end
+
+  def seek(position : Time::Span)
+    LibMiniaudio.sound_seek @source, position.total_milliseconds
+  end
+
+  def tell : Time::Span
+    LibMiniaudio.sound_get_cursor_seconds(@source).seconds
+  end
 end

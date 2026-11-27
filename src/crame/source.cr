@@ -26,4 +26,24 @@ abstract class Crame::Source
   def looping=(looping : Bool)
     LibMiniaudio.sound_set_looping @source, looping ? 1 : 0
   end
+
+  def playing? : Bool
+    LibMiniaudio.sound_is_playing(@source) == 1
+  end
+
+  def volume : Float
+    LibMiniaudio.sound_get_volume @source
+  end
+
+  def volume=(volume : Float)
+    LibMiniaudio.sound_set_volume @source, volume
+  end
+
+  def pitch : Float
+    LibMiniaudio.sound_get_pitch @source
+  end
+
+  def pitch=(pitch : Float)
+    LibMiniaudio.sound_set_pitch @source, pitch
+  end
 end
