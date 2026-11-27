@@ -130,6 +130,7 @@ module Crame::Keyboard
     RightShift    = LibSdl3::Keycode::RShift
     RightAlt      = LibSdl3::Keycode::RAlt
     RightSuper    = LibSdl3::Keycode::RGui
+    Mode          = LibSdl3::Keycode::Mode
   end
 
   protected class_getter key_values : Array(UInt32) = Key.values.map(&.value.to_u32)
