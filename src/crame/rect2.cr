@@ -20,6 +20,12 @@ struct Crame::Rect2
     @size = Vector2.new w, h
   end
 
+  def size=(size : Vector2)
+    raise ArgumentError.new("size vector must be positive") if size.x < 0 || size.y < 0
+
+    previous_def
+  end
+
   def area : Float64
     @size.x * @size.y
   end
