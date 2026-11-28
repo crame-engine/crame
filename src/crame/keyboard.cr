@@ -47,7 +47,7 @@ module Crame::Keyboard
     RightBracket  = LibSdl3::Keycode::Rightbracket
     Caret         = LibSdl3::Keycode::Caret
     Underscore    = LibSdl3::Keycode::Underscore
-    Grave         = LibSdl3::Keycode::Grave
+    Grave         = 0xb2
     A             = LibSdl3::Keycode::A
     B             = LibSdl3::Keycode::B
     C             = LibSdl3::Keycode::C
