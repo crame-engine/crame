@@ -2,9 +2,6 @@ require "./vector2"
 require "sdl3"
 
 class Crame::Window
-  @window : LibSdl3::Window*
-  @context : LibSdl3::GLContext
-
   def initialize(title : String, width : Int32, height : Int32)
     LibSdl3.gl_set_attribute LibSdl3::GLAttr::ContextMajorVersion, 2
     LibSdl3.gl_set_attribute LibSdl3::GLAttr::ContextMinorVersion, 1

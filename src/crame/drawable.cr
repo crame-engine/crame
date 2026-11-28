@@ -3,7 +3,6 @@ require "./color"
 require "opengl"
 
 module Crame::Drawable
-  @handle : UInt32
   getter size : Vector2
 
   def finalize
