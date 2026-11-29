@@ -3,6 +3,7 @@ require "ecr"
 require "option_parser"
 require "./version"
 
+# :nodoc:
 module Crame::CLI
   class_property title : String = "Crame"
   class_property width : Int32 = 800

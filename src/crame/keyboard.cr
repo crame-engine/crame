@@ -1,9 +1,12 @@
 require "bit_array"
 require "sdl3"
 
+# The `Keyboard` module contains all the functions that allow you to use your keyboard
+# in your game (mainly `down?`, `pressed?` and `released?`).
 module Crame::Keyboard
   extend self
 
+  # The enum containing all the possible key usable on the keyboard.
   enum Key
     Enter         = LibSdl3::Keycode::Return
     Escape        = LibSdl3::Keycode::Escape
@@ -137,14 +140,17 @@ module Crame::Keyboard
   protected class_property current_key_state = BitArray.new Key.names.size + 1
   protected class_property previous_key_state = BitArray.new Key.names.size + 1
 
+  # Returns `true` if the `key` is held down, `false` otherwise.
   def down?(key : Key) : Bool
     current_key_state[key_values.index! key.value]
   end
 
+  # Returns `true` if the `key` has just been pressed, `false` otherwise.
   def pressed?(key : Key) : Bool
     current_key_state[key_values.index! key.value] && !previous_key_state[key_values.index! key.value]
   end
 
+  # Returns `true` if the `key` has just been released, `false` otherwise.
   def released?(key : Key) : Bool
     !current_key_state[key_values.index! key.value] && previous_key_state[key_values.index! key.value]
   end

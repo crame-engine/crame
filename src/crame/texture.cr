@@ -3,9 +3,14 @@ require "sdl3"
 require "sdl3/image"
 require "opengl"
 
+# A `Texture` is a `Drawable` element that represent an image.
+#
+# Currently, only JPEG and PNG images are tested and proven to work. But theorically,
+# all image format should do the trick.
 class Crame::Texture
   include Drawable
 
+  # Creates a new `Texture` given its `path`.
   def initialize(path : String | Path)
     image = LibSdl3Image.load "#{path}"
     raise File::NotFoundError.new("Image not found", file: path) if image == Pointer(LibSdl3::Surface).null

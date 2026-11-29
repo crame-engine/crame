@@ -3,9 +3,11 @@ require "./vector2"
 require "./color"
 require "opengl"
 
+# The `Graphics` module is the module used to draw primitive shapes on the window.
 module Crame::Graphics
   extend self
 
+  # Draws a circle on the window given its `center` and `radius`.
   def circle(center : Vector2, radius : Number, fill : Bool = true, color : Color = Color.new(1.0, 1.0, 1.0, 1.0))
     mode = fill ? LibGL::PrimitiveType::TriangleFan : LibGL::PrimitiveType::LineLoop
     LibGL.begin mode
@@ -19,6 +21,7 @@ module Crame::Graphics
     LibGL.flush
   end
 
+  # Draws a `rect` on the window.
   def rectangle(rect : Rect2, fill : Bool = true, color : Color = Color.new(1.0, 1.0, 1.0, 1.0))
     mode = fill ? LibGL::PrimitiveType::Quads : LibGL::PrimitiveType::LineLoop
     LibGL.begin mode
@@ -31,6 +34,7 @@ module Crame::Graphics
     LibGL.flush
   end
 
+  # Draws a line on the window given its `start_point` and `end_point`.
   def line(start_point : Vector2, end_point : Vector2, color : Color = Color.new(1.0, 1.0, 1.0, 1.0))
     LibGL.begin LibGL::PrimitiveType::Lines
     LibGL.color_4d color.r, color.g, color.b, color.a

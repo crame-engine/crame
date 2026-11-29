@@ -2,13 +2,22 @@ require "./vector2"
 require "./color"
 require "opengl"
 
+# The `Drawable` mixin contains all the common methods for anything that can be drawn in
+# the window.
 module Crame::Drawable
+  # Returns the size of `self`.
   getter size : Vector2
 
   def finalize
     LibGL.delete_textures 1, pointerof(@handle)
   end
 
+  # Draws `self` into the window, given its `position`.
+  #
+  # By default, the `position` you pass in this method is relative to the top-left corner
+  # of `self`, unless `origin` is set.
+  #
+  # Changing the `scale` parameter doesn't change the internal `size` of `self`.
   def draw(position : Vector2, angle : Float = 0.0, origin : Vector2 = Vector2.new(0, 0), scale : Vector2 = Vector2.new(1, 1), color : Color = Color.new(1, 1, 1, 1))
     LibGL.bind_texture LibGL::TextureTarget::Texture2D, @handle
     LibGL.push_matrix

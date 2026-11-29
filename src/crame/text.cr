@@ -3,9 +3,13 @@ require "./font"
 require "sdl3"
 require "opengl"
 
+# A `Text` is a `Drawable` element that represents a string of text.
+#
+# Any methods in this class is meant to modify the actual content of the text in any way.
 class Crame::Text
   include Drawable
 
+  # Creates a new `Text` given its content and `font`.
   def initialize(string : String, @font : Font)
     LibGL.gen_textures 1, out @handle
     @engine = LibSdl3TTF.create_surface_text_engine
@@ -28,11 +32,13 @@ class Crame::Text
     super
   end
 
+  # Inserts a `string` of text on `self` at `offset`.
   def insert(offset : Int, string : String)
     LibSdl3TTF.insert_text_string @text, offset, string, 0
     reset_text
   end
 
+  # Delete a substring on `self` given its `offset` and `length`, and returns it.
   def delete(offset : Int, length : Int) : String
     str = String.new(@text.value.text)[offset, length]
     LibSdl3TTF.delete_text_string @text, offset, length
@@ -40,16 +46,19 @@ class Crame::Text
     str
   end
 
+  # Sets a new `text` on `self`.
   def text=(text : String)
     LibSdl3TTF.set_text_string @text, text, 0
     reset_text
   end
 
+  # Sets a new `font` on `self`.
   def font=(@font : Font)
     LibSdl3TTF.set_text_font @text, @font.to_unsafe
     reset_text
   end
 
+  # Appends a `text` at the end of `self`.
   def <<(text : String)
     LibSdl3TTF.append_text_string @text, text, 0
     reset_text
