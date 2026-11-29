@@ -1,4 +1,5 @@
 require "./source"
+require "./device"
 require "miniaudio"
 
 # A `Music` is an ausio `Source` that is opened and streamed on demand.
@@ -7,9 +8,7 @@ require "miniaudio"
 class Crame::Music < Crame::Source
   # Creates a new `Music` given its `path`.
   def initialize(path : String | Path)
-    config = Miniaudio.device_config_init
-    LibMiniaudio.device_create pointerof(config), out @device
-    result = LibMiniaudio.sound_create @device, "#{path}", LibMiniaudio::SoundFlags[Stream, NoSpatialization], out @source
+    result = LibMiniaudio.sound_create Device.instance.device, "#{path}", LibMiniaudio::SoundFlags[Stream, NoSpatialization], out @source
     raise File::NotFoundError.new("Music not found", file: path) if result != LibMiniaudio::Result::Success
   end
 

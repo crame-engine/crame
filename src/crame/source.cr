@@ -6,7 +6,6 @@ require "miniaudio"
 abstract class Crame::Source
   def finalize
     LibMiniaudio.sound_destroy @source
-    LibMiniaudio.device_destroy @device
   end
 
   # Plays `self`.

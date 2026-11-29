@@ -1,4 +1,5 @@
 require "./source"
+require "./device"
 require "miniaudio"
 
 # A `Sound` is an audio `Source` that is loaded into the RAM.
@@ -7,9 +8,7 @@ require "miniaudio"
 class Crame::Sound < Crame::Source
   # Creates a new `Sound` given its `path`.
   def initialize(path : String | Path)
-    config = Miniaudio.device_config_init
-    LibMiniaudio.device_create pointerof(config), out @device
-    result = LibMiniaudio.sound_create @device, "#{path}", LibMiniaudio::SoundFlags::None, out @source
-    raise File::NotFoundError.new("Music not found", file: path) if result != LibMiniaudio::Result::Success
+    result = LibMiniaudio.sound_create Device.instance.device, "#{path}", LibMiniaudio::SoundFlags::None, out @source
+    raise File::NotFoundError.new("Sound not found", file: path) if result != LibMiniaudio::Result::Success
   end
 end
