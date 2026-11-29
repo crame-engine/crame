@@ -6,10 +6,10 @@ class Crame::Font
   # An enum flag listing all possible style for the `Font`.
   @[Flags]
   enum Style
-    Normal = LibSdl3TTF::STYLE_NORMAL
-    Bold = LibSdl3TTF::STYLE_BOLD
-    Italic = LibSdl3TTF::STYLE_ITALIC
-    Underline = LibSdl3TTF::STYLE_UNDERLINE
+    Normal        = LibSdl3TTF::STYLE_NORMAL
+    Bold          = LibSdl3TTF::STYLE_BOLD
+    Italic        = LibSdl3TTF::STYLE_ITALIC
+    Underline     = LibSdl3TTF::STYLE_UNDERLINE
     Strikethrough = LibSdl3TTF::STYLE_STRIKETHROUGH
   end
 

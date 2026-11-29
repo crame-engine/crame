@@ -22,7 +22,6 @@ struct Crame::Vector2
     @x * other.x + @y * other.y
   end
 
-
   # Returns the cross product of `self` with `other`.
   #
   # NOTE: Normally this is mathematically not defined when using two-dimensional
