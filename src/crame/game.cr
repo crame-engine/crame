@@ -54,7 +54,7 @@ class Crame::Game
 
   # Makes the game run its main loop.
   def run
-    last_frame_time = LibSdl3.get_ticks
+    last_frame_time = Time.instant
     accumulator = 0.0
     fixed_dt = 1 / 60
     LibGL.enable LibGL::EnableCap::Texture2D
@@ -67,10 +67,10 @@ class Crame::Game
         check_event event
       end
 
-      current_time = LibSdl3.get_ticks
+      current_time = Time.instant
       dt = current_time - last_frame_time
-      update dt.milliseconds if responds_to? :update
-      accumulator += dt
+      update dt if responds_to? :update
+      accumulator += dt.total_seconds
       while accumulator >= fixed_dt
         physics_update fixed_dt.seconds if responds_to? :physics_update
         accumulator -= fixed_dt
