@@ -15,4 +15,12 @@ class Crame::Device
   def self.instance
     @@device
   end
+
+  def master_volume : Float64
+    LibMiniaudio.device_get_master_volume @device
+  end
+
+  def master_volume=(volume : Float64)
+    LibMiniaudio.device_set_master_volume @device, volume
+  end
 end
