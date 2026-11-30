@@ -43,6 +43,10 @@ None of the callbacks are required here, you can even decide to remove them if y
 
 Once you've programmed what you want, you can execute `crystal src/main.cr`, and admire the beauty of what you made.
 
+## Documentation
+
+[API documentation](https://crystaldoc.info/codeberg-org/crame-engine/crame/main/index.html)
+
 ## Development
 
 TODO: Write development instructions here
