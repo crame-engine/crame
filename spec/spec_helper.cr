@@ -1,2 +1,2 @@
 require "spec"
-require "../src/crame2"
+require "../src/crame"
