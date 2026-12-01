@@ -2,3 +2,8 @@ Excluded:
   - lib
   - bin
   - spec
+
+# Turns out the `self` on the game loop callbacks are mandatory if we want to
+# make them optional (otherwise removing them would result in a compile error)
+Style/RedundantSelf:
+  Enabled: false
