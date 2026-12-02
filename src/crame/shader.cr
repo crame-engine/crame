@@ -1,12 +1,23 @@
 require "opengl"
 
 class Crame::Shader
-  @vertex : UInt32
-  @fragment : UInt32
-
   def initialize(vertex : String | Path, fragment : String | Path)
-    @vertex = load_shader_file vertex, LibGL::ShaderType::VertexShader
-    @fragment = load_shader_file fragment, LibGL::ShaderType::FragmentShader
+    @vertex = 0u32
+    @fragment = 0u32
+    case vertex
+    when String
+      @vertex = !vertex.empty? ? load_shader_file vertex, LibGL::ShaderType::VertexShader : 0u32
+    when Path
+      @vertex = !File.empty?(vertex) ? load_shader_file vertex, LibGL::ShaderType::VertexShader : 0u32
+    end
+
+    case fragment
+    when String
+      @fragment = !fragment.empty? ? load_shader_file fragment, LibGL::ShaderType::FragmentShader : 0u32
+    when Path
+      @fragment = !File.empty?(fragment) ? load_shader_file fragment, LibGL::ShaderType::FragmentShader : 0u32
+    end
+
     @program = LibGL.create_program
     LibGL.attach_shader @program, @vertex
     LibGL.attach_shader @program, @fragment
