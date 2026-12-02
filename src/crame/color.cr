@@ -25,6 +25,15 @@ struct Crame::Color
     @a = a.clamp 0.0, 1.0
   end
 
+  # Create a color given its hex value.
+  def self.new(hex : UInt32)
+    r = ((hex >> 24) & 0xFF) / 255
+    g = ((hex >> 16) & 0xFF) / 255
+    b = ((hex >> 8) & 0xFF) / 255
+    a = (hex & 0xFF) / 255
+    new r, g, b, a
+  end
+
   # The red component.
   def r=(value : Float64)
     @r = value.clamp 0.0, 1.0
