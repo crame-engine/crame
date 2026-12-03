@@ -32,6 +32,22 @@ class Crame::Shader
     LibGL.delete_program @program
   end
 
+  def uniform(uniform : String, value)
+    location = LibGL.get_uniform_location @program, uniform
+    case value
+    when Int32
+      LibGL.uniform_1i location, value
+    when Float64
+      LibGL.uniform_1f location, value
+    when Vector2
+      LibGL.uniform_2f location, value.x, value.y
+    when Color
+      LibGL.uniform_4f location, value.r, value.g, value.b, value.a
+    else
+      raise ArgumentError.new "Invalid value type"
+    end
+  end
+
   def apply(&block)
     LibGL.use_program @program
     block.call
