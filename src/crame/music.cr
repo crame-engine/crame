@@ -17,6 +17,17 @@ class Crame::Music < Crame::Source
     LibMiniaudio.sound_get_duration_seconds(@source).seconds
   end
 
+  # Sets the new loop point where the music will loop on.
+  def loop_point=(loop_point : Range(Time::Span, Time::Span))
+    LibMiniaudio.sound_set_loop_point @source, loop_point.begin.total_seconds, loop_point.end.total_seconds
+  end
+
+  # Returns the defined loop point.
+  def loop_point : Range(Time::Span, Time::Span)
+    LibMiniaudio.sound_get_loop_point @source, out loop_begin, out loop_end
+    loop_begin.seconds..loop_end.seconds
+  end
+
   # Seeks the cursor on `self` to the given `position`.
   def seek(position : Time::Span)
     LibMiniaudio.sound_seek @source, position.total_milliseconds
