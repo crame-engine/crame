@@ -41,7 +41,7 @@ abstract class Crame::Source
 
   # Returns the volume of `self`.
   def volume : Float64
-    LibMiniaudio.sound_get_volume @source
+    (LibMiniaudio.sound_get_volume @source).to_f64
   end
 
   # Sets the volume of `self`.
@@ -51,7 +51,7 @@ abstract class Crame::Source
 
   # Returns the pitch of `self`.
   def pitch : Float64
-    LibMiniaudio.sound_get_pitch @source
+    (LibMiniaudio.sound_get_pitch @source).to_f64
   end
 
   # Sets the pitch of `self`.
