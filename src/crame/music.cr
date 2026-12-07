@@ -22,6 +22,18 @@ class Crame::Music < Crame::Source
     LibMiniaudio.sound_set_loop_point @source, loop_point.begin.total_seconds, loop_point.end.total_seconds
   end
 
+  # :ditto:
+  def loop_point=(loop_point : Range(Time::Span, Nil))
+    raise ArgumentError.new("loop_point parameter must not be exclusive") if loop_point.exclusive?
+
+    LibMiniaudio.sound_set_loop_point @source, loop_point.begin.total_seconds, (duration + 1.milliseconds).total_seconds
+  end
+
+  # :ditto:
+  def loop_point=(loop_point : Range(Nil, Time::Span))
+    LibMiniaudio.sound_set_loop_point @source, 0, loop_point.end.total_seconds
+  end
+
   # Returns the defined loop point.
   def loop_point : Range(Time::Span, Time::Span)
     LibMiniaudio.sound_get_loop_point @source, out loop_begin, out loop_end
