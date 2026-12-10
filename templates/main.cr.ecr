@@ -20,10 +20,8 @@ class <%= name.camelcase %>::Game1 < Crame::Game
   end
 end
 
-# Do not remove these lines below. One is to start the game,
-# the other is to free resources allocated from the C libraries.
-begin
+# These lines are required to make the game run.
+game = Fiber::ExecutionContext::Isolated.new "game" do
   <%= name.camelcase %>::Game1.new.run
-ensure
-  GC.collect
 end
+game.wait

@@ -48,6 +48,7 @@ class Crame::Game
     at_exit { LibSdl3.quit }
     LibSdl3TTF.init
     at_exit { LibSdl3TTF.quit }
+    at_exit { GC.collect }
     @window = Window.new title, size.x.to_i, size.y.to_i
     LibSdl3.gl_set_swap_interval 1
   end
