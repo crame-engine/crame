@@ -1,16 +1,33 @@
 require "sdl3"
+require "bit_array"
 
 class Crame::Joystick
-  class_getter joysticks = [] of self
+  class_getter joysticks : Array(self) = [] of self
+  protected property current_joystick_state : BitArray
+  protected property previous_joystick_state : BitArray
 
   protected getter joystick_id : LibSdl3::JoystickID
 
   protected def initialize(@joystick_id)
     @joystick = LibSdl3.open_joystick @joystick_id
+    @current_joystick_state = BitArray.new LibSdl3.get_num_joystick_buttons(@joystick)
+    @previous_joystick_state = BitArray.new LibSdl3.get_num_joystick_buttons(@joystick)
   end
 
   def finalize
     LibSdl3.close_joystick @joystick
+  end
+
+  def down?(button : Int32) : Bool
+    @current_joystick_state[button]
+  end
+
+  def pressed?(button : Int32) : Bool
+    @current_joystick_state[button] && !@previous_joystick_state[button]
+  end
+
+  def released?(button : Int32) : Bool
+    !@current_joystick_state[button] && @previous_joystick_state[button]
   end
 
   def to_unsafe

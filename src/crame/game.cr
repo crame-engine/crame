@@ -80,6 +80,7 @@ class Crame::Game
       last_frame_time = current_time
       Keyboard.previous_key_state = Keyboard.current_key_state.dup
       Mouse.previous_mouse_state = Mouse.current_mouse_state
+      Joystick.joysticks.each { |joystick| joystick.previous_joystick_state = joystick.current_joystick_state.dup }
       LibGL.clear_color 0.0, 0.0, 0.0, 0.0
       LibGL.clear LibGL::ClearBufferMask[ColorBuffer, DepthBuffer]
       LibGL.viewport 0, 0, @window.framebuffer_size.x, @window.framebuffer_size.y
@@ -113,6 +114,12 @@ class Crame::Game
       joystick = Joystick.joysticks.find! { |j| j.joystick_id == event.joy_device.which }
       Joystick.joysticks.reject! &.==(joystick)
       joystick.finalize
+    when LibSdl3::EventType::JoystickButtonDown
+      joystick = Joystick.joysticks.find! { |j| j.joystick_id == event.joy_button.which }
+      joystick.current_joystick_state[event.joy_button.button] = true
+    when LibSdl3::EventType::JoystickButtonUp
+      joystick = Joystick.joysticks.find! { |j| j.joystick_id == event.joy_button.which }
+      joystick.current_joystick_state[event.joy_button.button] = false
     else
     end
   end
