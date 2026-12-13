@@ -95,7 +95,7 @@ class Crame::Joystick
   def gamepad_down?(button : GamepadButton) : Bool
     raise NotGamepadError.new if !gamepad?
 
-    @current_gamepad_state[button.to_32]
+    @current_gamepad_state[button.to_u32]
   end
 
   def gamepad_pressed?(button : GamepadButton) : Bool
