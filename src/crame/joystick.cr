@@ -33,6 +33,10 @@ class Crame::Joystick
     !@current_joystick_state[button] && @previous_joystick_state[button]
   end
 
+  def axis(axis : Int32) : Float64
+    LibSdl3.get_joystick_axis(@joystick, axis) / Int16::MAX
+  end
+
   def to_unsafe
     @joystick
   end
