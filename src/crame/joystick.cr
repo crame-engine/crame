@@ -15,7 +15,10 @@ class Crame::Joystick
   end
 
   def finalize
-    LibSdl3.close_joystick @joystick
+    unless @joystick.null?
+      LibSdl3.close_joystick @joystick
+      @joystick = Pointer(LibSdl3::Joystick).null
+    end
   end
 
   def down?(button : Int32) : Bool
