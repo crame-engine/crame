@@ -80,7 +80,10 @@ class Crame::Game
       last_frame_time = current_time
       Keyboard.previous_key_state = Keyboard.current_key_state.dup
       Mouse.previous_mouse_state = Mouse.current_mouse_state
-      Joystick.joysticks.each { |joystick| joystick.previous_joystick_state = joystick.current_joystick_state.dup }
+      Joystick.joysticks.each do |joystick|
+        joystick.previous_joystick_state = joystick.current_joystick_state.dup
+        joystick.previous_gamepad_state = joystick.current_gamepad_state.dup
+      end
       LibGL.clear_color 0.0, 0.0, 0.0, 0.0
       LibGL.clear LibGL::ClearBufferMask[ColorBuffer, DepthBuffer]
       LibGL.viewport 0, 0, @window.framebuffer_size.x, @window.framebuffer_size.y
@@ -99,15 +102,31 @@ class Crame::Game
   end
 
   private def check_event(event)
+    check_keyboard_event event
+    check_mouse_event event
+    check_joystick_event event
+  end
+
+  private def check_keyboard_event(event)
     case event.type
     when LibSdl3::EventType::KeyDown
       Keyboard.current_key_state[Keyboard.key_values.index! event.keyboard.key.to_u32] = true
     when LibSdl3::EventType::KeyUp
       Keyboard.current_key_state[Keyboard.key_values.index! event.keyboard.key.to_u32] = false
+    end
+  end
+
+  private def check_mouse_event(event)
+    case event.type
     when LibSdl3::EventType::MouseButtonDown
       Mouse.current_mouse_state |= (1 << (event.mouse_button.button - 1))
     when LibSdl3::EventType::MouseButtonUp
       Mouse.current_mouse_state &= ~(1 << (event.mouse_button.button - 1))
+    end
+  end
+
+  private def check_joystick_event(event)
+    case event.type
     when LibSdl3::EventType::JoystickAdded
       Joystick.joysticks.<<(Joystick.new event.joy_device.which).uniq!
     when LibSdl3::EventType::JoystickRemoved
@@ -120,7 +139,12 @@ class Crame::Game
     when LibSdl3::EventType::JoystickButtonUp
       joystick = Joystick.joysticks.find! { |j| j.joystick_id == event.joy_button.which }
       joystick.current_joystick_state[event.joy_button.button] = false
-    else
+    when LibSdl3::EventType::GamepadButtonDown
+      joystick = Joystick.joysticks.find! { |j| j.joystick_id == event.gamepad_button.which }
+      joystick.current_gamepad_state[event.gamepad_button.button] = true
+    when LibSdl3::EventType::GamepadButtonUp
+      joystick = Joystick.joysticks.find! { |j| j.joystick_id == event.gamepad_button.which }
+      joystick.current_gamepad_state[event.gamepad_button.button] = false
     end
   end
 end
