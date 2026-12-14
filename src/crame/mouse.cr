@@ -43,6 +43,7 @@ module Crame::Mouse
     Vector2.new x, y
   end
 
+  # Returns how much the mouse wheel has been scrolled.
   def wheel_scrolling : Vector2
     Vector2.new mouse_wheel_x, mouse_wheel_y
   end
