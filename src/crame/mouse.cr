@@ -16,6 +16,8 @@ module Crame::Mouse
 
   protected class_property current_mouse_state = 0
   protected class_property previous_mouse_state = 0
+  protected class_property mouse_wheel_x = 0.0f32
+  protected class_property mouse_wheel_y = 0.0f32
 
   # Returns `true` if the `button` is held down, `false` otherwise.
   def down?(button : MouseButton) : Bool
@@ -39,5 +41,9 @@ module Crame::Mouse
   def position : Vector2
     LibSdl3.get_mouse_state out x, out y
     Vector2.new x, y
+  end
+
+  def wheel_scrolling : Vector2
+    Vector2.new mouse_wheel_x, mouse_wheel_y
   end
 end

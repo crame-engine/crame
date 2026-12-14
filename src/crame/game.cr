@@ -80,6 +80,8 @@ class Crame::Game
       last_frame_time = current_time
       Keyboard.previous_key_state = Keyboard.current_key_state.dup
       Mouse.previous_mouse_state = Mouse.current_mouse_state
+      Mouse.mouse_wheel_x = 0.0f32
+      Mouse.mouse_wheel_y = 0.0f32
       Joystick.joysticks.each do |joystick|
         joystick.previous_joystick_state = joystick.current_joystick_state.dup
         joystick.previous_gamepad_state = joystick.current_gamepad_state.dup
@@ -122,6 +124,9 @@ class Crame::Game
       Mouse.current_mouse_state |= (1 << (event.mouse_button.button - 1))
     when LibSdl3::EventType::MouseButtonUp
       Mouse.current_mouse_state &= ~(1 << (event.mouse_button.button - 1))
+    when LibSdl3::EventType::MouseWheel
+      Mouse.mouse_wheel_x = event.mouse_wheel.x
+      Mouse.mouse_wheel_y = event.mouse_wheel.y
     end
   end
 
