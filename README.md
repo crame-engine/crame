@@ -52,7 +52,7 @@ TODO: Write development instructions here
 
 ## Known issues
 
-None at the moment :)
+- Disconnecting and reconnecting the joystick several times can cause either a bug on the execution context, or an invalid memory access.
 
 ## Contributing
 
