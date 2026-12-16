@@ -52,7 +52,7 @@ TODO: Write development instructions here
 
 ## Known issues
 
-- Disconnecting and reconnecting the joystick several times can cause either a bug on the execution context, or an invalid memory access.
+- Garbage collection at the end of the program (so all the necessary objects get freed) can lead to invalid memory access, as they get captured in a different execution context.
 
 ## Contributing
 
