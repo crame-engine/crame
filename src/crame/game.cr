@@ -48,7 +48,6 @@ class Crame::Game
     at_exit { LibSdl3.quit }
     LibSdl3TTF.init
     at_exit { LibSdl3TTF.quit }
-    at_exit { GC.collect }
     @window = Window.new title, size.x.to_i, size.y.to_i
     LibSdl3.gl_set_swap_interval 1
   end
@@ -99,8 +98,15 @@ class Crame::Game
       @window.swap
     end
 
+    unless (joysticks = Joystick.joysticks).empty?
+      joysticks.each &.close
+    end
+
     LibGL.disable LibGL::EnableCap::Blend
     LibGL.disable LibGL::EnableCap::Texture2D
+    @window.close
+  ensure
+    GC.collect
   end
 
   private def check_event(event)
@@ -137,7 +143,7 @@ class Crame::Game
     when LibSdl3::EventType::JoystickRemoved
       joystick = Joystick.joysticks.find! { |j| j.joystick_id == event.joy_device.which }
       Joystick.joysticks.reject! &.==(joystick)
-      joystick.finalize
+      joystick.close
     when LibSdl3::EventType::JoystickButtonDown
       joystick = Joystick.joysticks.find! { |j| j.joystick_id == event.joy_button.which }
       joystick.current_joystick_state[event.joy_button.button] = true

@@ -14,13 +14,19 @@ class Crame::Window
     LibSdl3.gl_set_attribute LibSdl3::GLAttr::ContextProfileMask, LibSdl3::GLProfile::Core
     @window = LibSdl3.create_window title, width, height, LibSdl3::WindowFlags::Opengl
     @context = LibSdl3.gl_create_context @window
+    @closed = false
     display_mode = LibSdl3.get_current_display_mode LibSdl3.get_primary_display
     LibSdl3.set_window_fullscreen_mode @window, display_mode
   end
 
   def finalize
+    close unless @closed
+  end
+
+  def close
     LibSdl3.gl_destroy_context @context
     LibSdl3.destroy_window @window
+    @closed = true
   end
 
   # Return the title of the window.

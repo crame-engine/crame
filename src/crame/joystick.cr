@@ -78,7 +78,7 @@ class Crame::Joystick
     @previous_gamepad_state = BitArray.new LibSdl3::GamepadButton::Count.to_u32
   end
 
-  def finalize
+  def close
     unless @gamepad.null?
       LibSdl3.close_gamepad @gamepad
       @gamepad = Pointer(LibSdl3::Gamepad).null
