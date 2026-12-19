@@ -21,34 +21,34 @@ class Crame::Joystick
 
   # An enum listing all the possible buttons used for gamepad inputs.
   enum GamepadButton
-    South = LibSdl3::GamepadButton::South
-    East = LibSdl3::GamepadButton::East
-    West = LibSdl3::GamepadButton::West
-    North = LibSdl3::GamepadButton::North
-    Back = LibSdl3::GamepadButton::Back
-    Guide = LibSdl3::GamepadButton::Guide
-    Start = LibSdl3::GamepadButton::Start
-    LeftStick = LibSdl3::GamepadButton::LeftStick
-    RightStick = LibSdl3::GamepadButton::RightStick
-    LeftShoulder = LibSdl3::GamepadButton::LeftShoulder
+    South         = LibSdl3::GamepadButton::South
+    East          = LibSdl3::GamepadButton::East
+    West          = LibSdl3::GamepadButton::West
+    North         = LibSdl3::GamepadButton::North
+    Back          = LibSdl3::GamepadButton::Back
+    Guide         = LibSdl3::GamepadButton::Guide
+    Start         = LibSdl3::GamepadButton::Start
+    LeftStick     = LibSdl3::GamepadButton::LeftStick
+    RightStick    = LibSdl3::GamepadButton::RightStick
+    LeftShoulder  = LibSdl3::GamepadButton::LeftShoulder
     RightShoulder = LibSdl3::GamepadButton::RightShoulder
-    DpadUp = LibSdl3::GamepadButton::DpadUp
-    DpadDown = LibSdl3::GamepadButton::DpadDown
-    DpadLeft = LibSdl3::GamepadButton::DpadLeft
-    DpadRight = LibSdl3::GamepadButton::DpadRight
-    RightPaddle1 = LibSdl3::GamepadButton::RightPaddle1
-    LeftPaddle1 = LibSdl3::GamepadButton::LeftPaddle1
-    RightPaddle2 = LibSdl3::GamepadButton::RightPaddle2
-    LeftPaddle2 = LibSdl3::GamepadButton::LeftPaddle2
+    DpadUp        = LibSdl3::GamepadButton::DpadUp
+    DpadDown      = LibSdl3::GamepadButton::DpadDown
+    DpadLeft      = LibSdl3::GamepadButton::DpadLeft
+    DpadRight     = LibSdl3::GamepadButton::DpadRight
+    RightPaddle1  = LibSdl3::GamepadButton::RightPaddle1
+    LeftPaddle1   = LibSdl3::GamepadButton::LeftPaddle1
+    RightPaddle2  = LibSdl3::GamepadButton::RightPaddle2
+    LeftPaddle2   = LibSdl3::GamepadButton::LeftPaddle2
   end
 
   # An enum listing all the possible axes used for gamepad input.
   enum GamepadAxis
-    Leftx = LibSdl3::GamepadAxis::Leftx
-    Lefty = LibSdl3::GamepadAxis::Lefty
-    Rightx = LibSdl3::GamepadAxis::Rightx
-    Righty = LibSdl3::GamepadAxis::Righty
-    LeftTrigger = LibSdl3::GamepadAxis::LeftTrigger
+    Leftx        = LibSdl3::GamepadAxis::Leftx
+    Lefty        = LibSdl3::GamepadAxis::Lefty
+    Rightx       = LibSdl3::GamepadAxis::Rightx
+    Righty       = LibSdl3::GamepadAxis::Righty
+    LeftTrigger  = LibSdl3::GamepadAxis::LeftTrigger
     RightTrigger = LibSdl3::GamepadAxis::RightTrigger
   end
 
