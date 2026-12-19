@@ -1,6 +1,10 @@
 require "opengl"
 
+# `Shader` is a class used to apply shader effects onto drawable elements on the window.
+# It uses GLSL language, and currently only passing the shader file paths is supported.
+@[Experimental("OpenGL 2.1 only is supported for now, with plans to update to OpenGL 3.3 or 4.5 later on. Expect breaking changes in the future")]
 class Crame::Shader
+  # Creates a new shader given its vertex and fragment shaders path.
   def initialize(vertex : String | Path, fragment : String | Path)
     @vertex = 0u32
     @fragment = 0u32
@@ -32,6 +36,7 @@ class Crame::Shader
     LibGL.delete_program @program
   end
 
+  # Specifies a value for the given uniform variable.
   def uniform(uniform : String, value)
     location = LibGL.get_uniform_location @program, uniform
     case value
@@ -48,6 +53,7 @@ class Crame::Shader
     end
   end
 
+  # Applies the shader to the given block of draw calls.
   def apply(&block)
     LibGL.use_program @program
     block.call
