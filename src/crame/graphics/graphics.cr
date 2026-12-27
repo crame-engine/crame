@@ -1,6 +1,6 @@
-require "./rect2"
-require "./vector2"
-require "./color"
+require "../math/rect2"
+require "../math/vector2"
+require "../math/color"
 require "opengl"
 
 # The `Graphics` module is the module used to draw primitive shapes on the window.

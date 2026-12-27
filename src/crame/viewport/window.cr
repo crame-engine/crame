@@ -1,4 +1,4 @@
-require "./vector2"
+require "../math/vector2"
 require "sdl3"
 
 # A `Window` is where anything happening in the game will be drawn on.

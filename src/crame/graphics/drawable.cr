@@ -1,5 +1,5 @@
-require "./vector2"
-require "./color"
+require "../math/vector2"
+require "../math/color"
 require "opengl"
 
 # The `Drawable` mixin contains all the common methods for anything that can be drawn in

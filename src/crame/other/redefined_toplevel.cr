@@ -1,4 +1,4 @@
-require "./vector2"
+require "../math/vector2"
 
 struct Number
   # Returns `self` converted to radians.
